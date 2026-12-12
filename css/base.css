@@ -1,0 +1,43 @@
+/* ==========================================================================
+   MODULE 1: CORE DESIGN TOKENS & NEO-BRUTALIST ARCHITECTURAL GRID
+   ========================================================================== */
+:root {
+  --bg-void: #08080a;
+  --bg-panel: #101014;
+  --accent-acid: #c8ff00;
+  --text-chalk: #f4f4f0;
+  --border-steel: rgba(244, 244, 240, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-void);
+  color: var(--text-chalk);
+  font-family: 'Space Grotesk', sans-serif;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* Architectural Blueprint Grid Background */
+.architectural-grid {
+  background-size: 64px 64px;
+  background-image:
+    linear-gradient(to right, rgba(244, 244, 240, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 244, 240, 0.04) 1px, transparent 1px);
+}
+
+/* Subtle Film Grain Overlay */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}

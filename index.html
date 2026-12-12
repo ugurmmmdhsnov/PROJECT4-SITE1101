@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mammadhasanli Ugur — Spatial 3D Portfolio | SITE 1101</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Surrealist Editorial Serif + Technical Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=JetBrains+Mono:ital,wght@0,400;0,600;0,800;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind Configuration -->
+  <script src="js/tailwind-config.js"></script>
+
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/doors.css" />
+</head>
+<body class="bg-void text-chalk selection:bg-acid selection:text-void">
+  <div class="noise-overlay"></div>
+
+  <!-- ========================================================================
+       FIXED TOP NAVIGATION BAR
+       ======================================================================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 border-b border-white/15 bg-void/75 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Brand / Student Monogram -->
+      <button onclick="switchView('portal')" class="flex items-center gap-3 text-left group focus:outline-none">
+        <div class="leading-tight">
+          <span class="block font-display font-bold text-xs sm:text-sm tracking-wider uppercase text-chalk">
+            Mammadhasanli Ugur
+          </span>
+          <span class="block font-mono text-[10px] text-acid tracking-widest">
+            ADA UNI // CS '30
+          </span>
+        </div>
+      </button>
+
+      <!-- Main Navigation Links -->
+      <nav aria-label="Primary Navigation" class="flex items-center gap-1 sm:gap-2 bg-panel/90 border border-white/15 p-1 rounded-xl">
+        <button id="nav-portal" onclick="switchView('portal')" class="nav-pill px-2.5 sm:px-3.5 py-1.5 rounded-lg font-mono text-xs uppercase tracking-wider bg-acid text-void font-bold transition-all">
+          01.Doors / Home
+        </button>
+        <button id="nav-about" onclick="switchView('about')" class="nav-pill px-2.5 sm:px-3.5 py-1.5 rounded-lg font-mono text-xs uppercase tracking-wider text-chalk/80 hover:text-acid transition-all">
+          02.About/XP
+        </button>
+        <button id="nav-projects" onclick="switchView('projects')" class="nav-pill px-2.5 sm:px-3.5 py-1.5 rounded-lg font-mono text-xs uppercase tracking-wider text-chalk/80 hover:text-acid transition-all">
+          03.Projects
+        </button>
+      </nav>
+
+      <!-- Social Links -->
+      <div class="flex items-center gap-2">
+
+        <!-- Instagram -->
+        <a
+          id="instagram-link"
+          href="https://www.instagram.com/ugur.mmmdhsnov/"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Visit Instagram Profile"
+          class="p-2.5 rounded-xl border border-white/15 bg-panel/90 hover:border-acid hover:text-acid transition-colors flex items-center gap-2 font-mono text-xs text-chalk"
+        >
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.25-3.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5z"/>
+          </svg>
+          <span class="hidden md:inline">INSTA</span>
+        </a>
+
+        <!-- GitHub -->
+        <a
+          id="github-repo-link"
+          href="https://github.com/ugurmmmdhsnov"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="View Website Source Code on GitHub"
+          class="p-2.5 rounded-xl border border-white/15 bg-panel/90 hover:border-acid hover:text-acid transition-colors flex items-center gap-2 font-mono text-xs text-chalk"
+        >
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+          <span class="hidden md:inline">REPO</span>
+        </a>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       VIEW 1: THREE SELECTABLE DOORS PORTAL -> DYNAMIC BACKDROPS & Z-SPACE
+       ======================================================================== -->
+  <main id="view-portal" class="relative">
+    <!-- Scroll Runway Driving Door Swing + Cosmic Z-Space Tunnel -->
+    <div id="scroll-track" class="relative w-full" style="height: 360vh;">
+      <!-- Sticky 3D Viewport Stage -->
+      <div class="viewport-stage">
+        <!-- Deep Space Starfield Canvas Behind the Doorways -->
+        <canvas id="starfield-canvas"></canvas>
+
+        <!-- Door-Specific Cosmic Nebula / Atmosphere Tint -->
+        <div id="cosmic-aura-overlay" data-aura="home" aria-hidden="true"></div>
+
+        <!-- 3D Z-Space Tunnel Layer for Floating Cards -->
+        <div id="z-space-world"></div>
+
+        <!-- Surrealist Landscape + Three Selectable Doors + Peripheral Editorial Text -->
+        <div id="portal-frame">
+          <div id="portal-wall" data-theme="home">
+            <!-- Three Crossfading Full-Screen Landscape Photographs -->
+            <div class="meadow-photo-backdrop" aria-hidden="true">
+              <div class="theme-bg-layer theme-bg-home"></div>
+              <div class="theme-bg-layer theme-bg-about"></div>
+              <div class="theme-bg-layer theme-bg-projects"></div>
+              <div class="backdrop-readability-scrim"></div>
+              <!-- Subtle Soaring Birds on the Right Horizon -->
+              <svg class="sky-birds-svg" viewBox="0 0 220 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M18 68 C26 58, 35 60, 40 67 C45 60, 54 58, 62 68" stroke="#f4f4f0" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M74 42 C81 33, 89 35, 93 41 C97 35, 105 33, 112 42" stroke="#f4f4f0" stroke-width="2.0" stroke-linecap="round" />
+                <path d="M132 22 C138 14, 145 16, 149 21 C153 16, 160 14, 166 22" stroke="#f4f4f0" stroke-width="1.8" stroke-linecap="round" />
+                <path d="M158 54 C166 44, 175 46, 180 53 C185 46, 194 44, 202 54" stroke="#f4f4f0" stroke-width="2.1" stroke-linecap="round" />
+              </svg>
+            </div>
+
+            <!-- UPPER-LEFT AREA: Editorial Title + Large Profile -->
+            <div id="edge-top-left" class="edge-anchor top-20 left-4 sm:top-24 sm:left-10 lg:left-14 max-w-md">
+
+              <h1 class="hero-title-text font-editorial font-black text-2xl sm:text-5xl lg:text-[3.2rem] tracking-tight uppercase leading-[0.94] select-none transition-colors duration-700">
+                <span class="block">MAMMADHASANLİ</span>
+                <span class="block pl-10 sm:pl-24 lg:pl-32 mt-1">UGUR</span>
+              </h1>
+
+              <div class="mt-5 ml-1 sm:ml-3 flex flex-col items-start gap-3">
+
+                <!-- LARGE PROFILE PHOTO -->
+                <img
+                  src="https://instagram.fgyd20-2.fna.fbcdn.net/v/t51.82787-19/603893770_18070459673573250_3774591113040449270_n.jpg?_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=GAqw-iOCd8XB-DJAAPZOH2GeCmI0bmNDAQAB0j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=jxY8IwcJXJYQ7kNvwFfw3Cu&_nc_oc=Adq5QeFrqFmj_fbJH2XQWXyvKqd99dNv6lFxUcQHKoxsFNf9Mxh4uhZKOTQTTcaW9NQ&_nc_zt=24&_nc_ht=instagram.fgyd20-2.fna&_nc_gid=fwK7TNX52Uj6e73-dBWJcw&_nc_ss=7bbaf&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQVdtbO-NBp0FVKo2m69GZAXC5qNBbjtlGsrEnKjM-k5oA&oe=6B2208D6"
+                  onerror="this.onerror=null;this.src='https://placehold.co/400x400/0d2342/f4f4f0?text=UGUR';"
+                  alt="Mammadhasanli Ugur"
+                  class="w-24 h-24 sm:w-32 sm:h-32 rounded-full object-cover border-2 border-acid/60 shadow-xl"
+                />
+
+                <!-- UNIVERSITY NAME -->
+                <div class="flex flex-col gap-1">
+                  <span class="font-mono text-lg sm:text-2xl font-black text-chalk tracking-wider uppercase">
+                    ADA UNIVERSITY
+                  </span>
+
+                  <span class="font-mono text-xs sm:text-sm font-bold text-chalk/70 tracking-[0.25em] uppercase">
+                    COMPUTER SCIENCE • CS MAJOR
+                  </span>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- UPPER-RIGHT AREA: Active Atmosphere Telemetry Pill -->
+            <div id="edge-top-right" class="hidden md:flex edge-anchor top-24 right-10 lg:right-14 flex-col items-end">
+              <div class="bg-void/80 backdrop-blur-md border border-white/20 rounded-2xl px-4 py-2.5 text-right shadow-lg">
+                <span class="block font-mono text-[10px] text-acid uppercase tracking-widest">SELECTED THRESHOLD</span>
+                <span id="active-door-world-label" class="block font-display font-bold text-sm text-chalk mt-0.5">
+                  01. HOME — ALPINE OVERLOOK
+                </span>
+                <span id="active-door-hint-label" class="block font-mono text-[10px] text-muted mt-0.5">
+                  Click door again or scroll up to enter 3D Space
+                </span>
+              </div>
+            </div>
+
+            <!-- CENTER OF FIELD: THREE SELECTABLE UPRIGHT ARCHITECTURAL DOORS -->
+            <div id="three-doors-cluster" aria-label="Three Selectable Doors: Home, About, and Projects">
+              <!-- DOOR 01: HOME PAGE -->
+              <div
+                id="door-unit-home"
+                data-door-target="home"
+                onclick="handleDoorClick('home')"
+                onmouseenter="previewDoorTheme('home')"
+                role="button"
+                tabindex="0"
+                aria-label="Door 01: Home Page"
+                class="meadow-door-unit is-selected-door"
+              >
+                <div class="door-active-badge">● ACTIVE // 01</div>
+                <div class="door-ground-shadow"></div>
+                <div class="door-molding-frame">
+                  <div class="door-cosmic-interior">
+                    <div id="door-leaf-home" class="door-single-leaf">
+                      <div class="door-recess-panel panel-top">
+                        <div class="door-plaque">
+                          <span class="block font-mono text-[8px] sm:text-[9px] font-bold text-navyink/70 tracking-widest">DOOR 01</span>
+                          <span class="block font-editorial font-black text-[11px] sm:text-sm text-navyink uppercase tracking-wide">HOME</span>
+                        </div>
+                      </div>
+                      <div class="door-recess-panel panel-mid"></div>
+                      <div class="door-recess-panel panel-bot"></div>
+                      <div class="brass-hardware">
+                        <div class="brass-rosette"><div class="brass-lever"></div></div>
+                        <div class="brass-keyhole"></div>
+                      </div>
+                      <div class="brass-hinge" style="top: 14%;"></div>
+                      <div class="brass-hinge" style="bottom: 14%;"></div>
+                    </div>
+                  </div>
+                </div>
+                <svg class="door-base-grass" viewBox="0 0 220 22" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M0,22 L0,13 L9,5 L16,15 L25,3 L34,15 L44,5 L53,16 L64,4 L74,15 L85,6 L95,16 L108,4 L118,15 L130,5 L140,16 L152,3 L162,15 L175,5 L185,16 L198,4 L208,15 L220,7 L220,22 Z" fill="#183314" />
+                </svg>
+              </div>
+
+              <!-- DOOR 02: ABOUT PAGE -->
+              <div
+                id="door-unit-about"
+                data-door-target="about"
+                onclick="handleDoorClick('about')"
+                onmouseenter="previewDoorTheme('about')"
+                role="button"
+                tabindex="0"
+                aria-label="Door 02: About Page & Gamified XP Resume"
+                class="meadow-door-unit"
+              >
+                <div class="door-active-badge">● ACTIVE // 02</div>
+                <div class="door-ground-shadow"></div>
+                <div class="door-molding-frame">
+                  <div class="door-cosmic-interior">
+                    <div id="door-leaf-about" class="door-single-leaf">
+                      <div class="door-recess-panel panel-top">
+                        <div class="door-plaque">
+                          <span class="block font-mono text-[8px] sm:text-[9px] font-bold text-navyink/70 tracking-widest">DOOR 02</span>
+                          <span class="block font-editorial font-black text-[11px] sm:text-sm text-navyink uppercase tracking-wide">ABOUT</span>
+                        </div>
+                      </div>
+                      <div class="door-recess-panel panel-mid"></div>
+                      <div class="door-recess-panel panel-bot"></div>
+                      <div class="brass-hardware">
+                        <div class="brass-rosette"><div class="brass-lever"></div></div>
+                        <div class="brass-keyhole"></div>
+                      </div>
+                      <div class="brass-hinge" style="top: 14%;"></div>
+                      <div class="brass-hinge" style="bottom: 14%;"></div>
+                    </div>
+                  </div>
+                </div>
+                <svg class="door-base-grass" viewBox="0 0 220 22" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M0,22 L0,13 L9,5 L16,15 L25,3 L34,15 L44,5 L53,16 L64,4 L74,15 L85,6 L95,16 L108,4 L118,15 L130,5 L140,16 L152,3 L162,15 L175,5 L185,16 L198,4 L208,15 L220,7 L220,22 Z" fill="#183314" />
+                </svg>
+              </div>
+
+              <!-- DOOR 03: PROJECTS PAGE -->
+              <div
+                id="door-unit-projects"
+                data-door-target="projects"
+                onclick="handleDoorClick('projects')"
+                onmouseenter="previewDoorTheme('projects')"
+                role="button"
+                tabindex="0"
+                aria-label="Door 03: Projects Showcase"
+                class="meadow-door-unit"
+              >
+                <div class="door-active-badge">● ACTIVE // 03</div>
+                <div class="door-ground-shadow"></div>
+                <div class="door-molding-frame">
+                  <div class="door-cosmic-interior">
+                    <div id="door-leaf-projects" class="door-single-leaf">
+                      <div class="door-recess-panel panel-top">
+                        <div class="door-plaque">
+                          <span class="block font-mono text-[8px] sm:text-[9px] font-bold text-navyink/70 tracking-widest">DOOR 03</span>
+                          <span class="block font-editorial font-black text-[10px] sm:text-[13px] text-navyink uppercase tracking-wide">PROJECTS</span>
+                        </div>
+                      </div>
+                      <div class="door-recess-panel panel-mid"></div>
+                      <div class="door-recess-panel panel-bot"></div>
+                      <div class="brass-hardware">
+                        <div class="brass-rosette"><div class="brass-lever"></div></div>
+                        <div class="brass-keyhole"></div>
+                      </div>
+                      <div class="brass-hinge" style="top: 14%;"></div>
+                      <div class="brass-hinge" style="bottom: 14%;"></div>
+                    </div>
+                  </div>
+                </div>
+                <svg class="door-base-grass" viewBox="0 0 220 22" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M0,22 L0,13 L9,5 L16,15 L25,3 L34,15 L44,5 L53,16 L64,4 L74,15 L85,6 L95,16 L108,4 L118,15 L130,5 L140,16 L152,3 L162,15 L175,5 L185,16 L198,4 L208,15 L220,7 L220,22 Z" fill="#183314" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- LOWER-LEFT AREA: Editorial Serif Bio Paragraph -->
+            <div id="edge-bottom-left" class="edge-anchor bottom-24 left-4 sm:left-10 lg:left-14 max-w-[250px] sm:max-w-xs lg:max-w-sm">
+              <p id="editorial-bio-primary" class="font-serifbody text-[#f6f3eb] text-xs sm:text-[15px] leading-relaxed grass-editorial-shadow">
+                Mammadhasanli Ugur is a Computer Science undergraduate at ADA University crafting digital logic circuits, autonomous robotics, and spatial web experiences.
+              </p>
+            </div>
+
+            <!-- LOWER-RIGHT AREA: Interactive Door Switcher Pills & Enter Action -->
+            <div id="edge-bottom-right" class="edge-anchor bottom-24 right-4 sm:right-10 lg:right-14 max-w-[260px] sm:max-w-xs lg:max-w-sm text-right flex flex-col items-end">
+              <!-- Quick Door Selector Buttons -->
+              <div class="inline-flex items-center gap-1 bg-void/80 backdrop-blur-md border border-white/20 p-1 rounded-full mb-2.5 shadow-lg">
+                <button
+                  id="pill-door-home"
+                  onclick="selectDoor('home')"
+                  class="px-2.5 py-1 rounded-full font-mono text-[10px] font-bold uppercase bg-acid text-void transition-all"
+                >
+                  01.Home
+                </button>
+                <button
+                  id="pill-door-about"
+                  onclick="selectDoor('about')"
+                  class="px-2.5 py-1 rounded-full font-mono text-[10px] font-bold uppercase text-chalk/80 hover:text-acid transition-all"
+                >
+                  02.About
+                </button>
+                <button
+                  id="pill-door-projects"
+                  onclick="selectDoor('projects')"
+                  class="px-2.5 py-1 rounded-full font-mono text-[10px] font-bold uppercase text-chalk/80 hover:text-acid transition-all"
+                >
+                  03.Projects
+                </button>
+              </div>
+
+              <p id="editorial-action-desc" class="hidden sm:block font-serifbody text-[#f6f3eb] text-xs sm:text-[14px] leading-relaxed grass-editorial-shadow mb-2.5">
+                Choose a doorway to shift the horizon atmosphere, then scroll up or tap below to step through into space.
+              </p>
+
+              <button
+                onclick="enterSelectedDoor()"
+                id="btn-enter-selected-door"
+                class="brutal-btn inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#f6f3eb] text-navyink hover:bg-acid hover:text-void font-mono font-bold text-[10px] sm:text-[11px] uppercase tracking-wider shadow-lg"
+              >
+                <span id="btn-enter-label">OPEN HOME DOOR</span>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- HUD Depth & Navigation Telemetry Bar (Bottom of 3D Stage) -->
+        <div class="fixed bottom-12 left-4 right-4 sm:left-8 sm:right-8 z-40 pointer-events-none flex items-center justify-between gap-4">
+          <div class="bg-panel/85 border border-white/15 backdrop-blur-md px-3.5 py-2 rounded-xl pointer-events-auto flex items-center gap-3">
+            <span class="font-mono text-[11px] text-acid uppercase" id="hud-zone-label">ZONE 00 // THREE DOORS FIELD</span>
+            <div class="w-24 sm:w-40 h-1.5 bg-white/10 rounded-full overflow-hidden">
+              <div id="hud-progress-bar" class="h-full bg-acid transition-all duration-75" style="width: 0%;"></div>
+            </div>
+            <span class="font-mono text-[11px] text-muted" id="hud-depth-meter">0m</span>
+          </div>
+
+          <div class="hidden sm:flex items-center gap-2 bg-panel/85 border border-white/15 backdrop-blur-md px-3.5 py-2 rounded-xl pointer-events-auto font-mono text-[11px] text-muted">
+            <span>SELECT DOOR (1-3) TO SHIFT BACKDROP • SCROLL / SWIPE UP TO WALK INSIDE</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       VIEW 2: ABOUT PAGE + INTERACTIVE GAMIFIED RESUME (+10% BONUS FEATURE)
+       ======================================================================== -->
+  <section id="view-about" class="hidden min-h-screen pt-24 pb-24 px-4 sm:px-6 architectural-grid relative z-20">
+    <div class="max-w-6xl mx-auto space-y-10">
+      <!-- Return to 3-Doors Field Breadcrumb -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <button
+          onclick="switchView('portal')"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-panel border border-white/15 hover:border-acid font-mono text-xs uppercase text-chalk hover:text-acid transition-colors"
+        >
+          <span>←</span>
+          <span>Back to 3-Door Meadow</span>
+        </button>
+        <span class="font-mono text-xs text-muted uppercase">ENTERED VIA DOOR 02 // ALTJA RIVER FOREST</span>
+      </div>
+
+      <!-- Top Header Banner -->
+      <div class="bg-panel border border-white/15 rounded-2xl p-6 sm:p-10 relative overflow-hidden">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div>
+            <span class="font-mono text-xs text-acid uppercase tracking-widest">// DOSSIER &amp; INTERACTIVE SKILL MATRIX</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-5xl uppercase mt-2 tracking-tight">
+              About <span class="text-acid">Ugur</span> &amp; Live Stat Sheet
+            </h2>
+            <p class="mt-3 text-chalk/80 max-w-2xl text-sm sm:text-base leading-relaxed">
+              I'm a Computer Science student at <strong>ADA University</strong> driven by how low-level hardware rules translate into expressive human software. Outside lecture halls, I play acoustic &amp; electric guitar, organize campus coding sessions, and switch between Azerbaijani, English, and Russian daily.
+            </p>
+          </div>
+
+          <!-- Interactive Level & XP HUD -->
+          <div class="bg-void border border-acid/40 rounded-2xl p-5 min-w-[250px] shrink-0">
+            <div class="flex items-center justify-between font-mono text-xs">
+              <span class="text-muted">CURRENT RANK</span>
+              <span class="text-acid font-bold" id="player-rank">LVL 04 // ARCHITECT</span>
+            </div>
+            <div class="mt-2 font-display text-3xl font-extrabold text-chalk">
+              <span id="xp-counter">2,450</span> <span class="text-sm font-mono text-acid">XP</span>
+            </div>
+            <div class="mt-3 w-full h-2 bg-white/10 rounded-full overflow-hidden">
+              <div id="xp-bar-fill" class="h-full bg-acid transition-all duration-500" style="width: 68%;"></div>
+            </div>
+            <p class="mt-2 font-mono text-[11px] text-muted">
+              Click skill nodes &amp; solve the Circuit Lock below to level up.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Gamified Skill Nodes + Details Inspector -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left 7 Cols: Interactive Skill Tree Categories -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-mono text-xs uppercase tracking-widest text-acid">
+              [SELECT MODULE TO INSPECT &amp; CLAIM +150 XP]
+            </h3>
+            <span class="font-mono text-xs text-muted" id="unlocked-count">1 / 4 INSPECTED</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="skill-nodes-grid">
+            <!-- Node 1: Computer Science -->
+            <button
+              onclick="inspectSkillNode('cs', this)"
+              class="skill-node-card text-left p-5 rounded-2xl bg-panel border-2 border-acid transition-all hover:-translate-y-1"
+            >
+              <div class="flex items-center justify-between font-mono text-xs text-acid mb-2">
+                <span>NODE // 01</span>
+                <span>+150 XP</span>
+              </div>
+              <h4 class="font-display font-bold text-lg uppercase">Computer Science Core</h4>
+              <p class="text-xs text-chalk/70 mt-1">ADA University • C, Python, HTML/CSS/JS, Discrete Math &amp; Digital Logic</p>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-white/5 font-mono text-[10px]">Algorithms</span>
+                <span class="px-2 py-0.5 rounded bg-white/5 font-mono text-[10px]">Git/GitHub</span>
+                <span class="px-2 py-0.5 rounded bg-white/5 font-mono text-[10px]">Boolean Logic</span>
+              </div>
+            </button>
+
+            <!-- Node 2: Multilingual Fluency -->
+            <button
+              onclick="inspectSkillNode('lang', this)"
+              class="skill-node-card text-left p-5 rounded-2xl bg-panel border border-white/15 hover:border-acid transition-all hover:-translate-y-1"
+            >
+              <div class="flex items-center justify-between font-mono text-xs text-muted mb-2">
+                <span>NODE // 02</span>
+                <span class="text-acid">+150 XP</span>
+              </div>
+              <h4 class="font-display font-bold text-lg uppercase">Languages & Tech Stack</h4>
+              <p class="text-xs text-chalk/70 mt-1">Azerbaijani, English, Russian • C++, Python, Java, HTML/CSS, Photoshop, Figma</p>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-white/5 font-mono text-[10px]">AZ • Native</span>
+                <span class="px-2 py-0.5 rounded bg-white/5 font-mono text-[10px]">EN • Fluent</span>
+                <span class="px-2 py-0.5 rounded bg-white/5 font-mono text-[10px]">RU • Fluent</span>
+              </div>
+            </button>
+
+            <!-- Node 3: Guitar & Audio -->
+            <button
+              onclick="inspectSkillNode('guitar', this)"
+              class="skill-node-card text-left p-5 rounded-2xl bg-panel border border-white/15 hover:border-acid transition-all hover:-translate-y-1"
+            >
+              <div class="flex items-center justify-between font-mono text-xs text-muted mb-2">
+                <span>NODE // 03</span>
+                <span class="text-acid">+150 XP</span>
+              </div>
+              <h4 class="font-display font-bold text-lg uppercase">Guitar &amp; Sound Design</h4>
+              <p class="text-xs text-chalk/70 mt-1">6 Years Acoustic Fingerstyle &amp; Electric Riff Arrangement, DAW Mixing</p>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-white/5 font-mono text-[10px]">Fingerstyle</span>
+                <span class="px-2 py-0.5 rounded bg-white/5 font-mono text-[10px]">Music Theory</span>
+                <span class="px-2 py-0.5 rounded bg-white/5 font-mono text-[10px]">WebAudio</span>
+              </div>
+            </button>
+
+            <!-- Node 4: Campus & Outreach -->
+            <button
+              onclick="inspectSkillNode('activities', this)"
+              class="skill-node-card text-left p-5 rounded-2xl bg-panel border border-white/15 hover:border-acid transition-all hover:-translate-y-1"
+            >
+              <div class="flex items-center justify-between font-mono text-xs text-muted mb-2">
+                <span>NODE // 04</span>
+                <span class="text-acid">+150 XP</span>
+              </div>
+              <h4 class="font-display font-bold text-lg uppercase">Conducted Activities</h4>
+              <p class="text-xs text-chalk/70 mt-1">Guitar Player, Karate (9+ Years), ADA School Alumnus & Secret External Projects</p>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-white/5 font-mono text-[10px]">Mentorship</span>
+                <span class="px-2 py-0.5 rounded bg-white/5 font-mono text-[10px]">Hackathons</span>
+                <span class="px-2 py-0.5 rounded bg-white/5 font-mono text-[10px]">Teamwork</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Active Node Telemetry + Interactive Logic Gate Mini-Game -->
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          <!-- Selected Node Readout -->
+          <div class="bg-panel border border-white/15 rounded-2xl p-6 flex-1">
+            <span class="font-mono text-[11px] text-acid uppercase tracking-widest" id="inspector-tag">
+              ACTIVE TELEMETRY // NODE 01
+            </span>
+            <h3 class="font-display font-bold text-2xl mt-1" id="inspector-title">
+              Computer Science Core @ ADA University
+            </h3>
+            <p class="mt-3 text-sm text-chalk/80 leading-relaxed" id="inspector-body">
+              Pursuing a B.Sc. in Computer Science in Baku. Built hands-on foundations in structured programming, Boolean algebra, hardware logic gates, version control with Git, and responsive web engineering through SITE 1101.
+            </p>
+            <div class="mt-4 pt-4 border-t border-white/10 space-y-2" id="inspector-metrics">
+              <div class="flex justify-between font-mono text-xs">
+                <span class="text-muted">Problem Solving &amp; Algorithms</span>
+                <span class="text-acid">92%</span>
+              </div>
+              <div class="w-full h-1.5 bg-white/10 rounded-full"><div class="h-full bg-acid rounded-full" style="width:92%"></div></div>
+              <div class="flex justify-between font-mono text-xs pt-1">
+                <span class="text-muted">Frontend Architecture &amp; Git</span>
+                <span class="text-acid">88%</span>
+              </div>
+              <div class="w-full h-1.5 bg-white/10 rounded-full"><div class="h-full bg-acid rounded-full" style="width:88%"></div></div>
+            </div>
+          </div>
+
+          <!-- Mini-Game: Boolean Logic Gate Overclock -->
+          <div class="bg-void border border-acid/40 rounded-2xl p-6">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-acid uppercase font-bold">⚡ MINI-GAME: LOGIC GATE UNLOCK</span>
+              <span class="font-mono text-[11px] text-muted" id="gate-status">STATUS: LOCKED</span>
+            </div>
+            <p class="text-xs text-chalk/75 mt-2">
+              Toggle inputs <strong>A</strong>, <strong>B</strong>, and <strong>C</strong> so that <code class="text-acid">(A AND B) OR (NOT C) = 1</code> while <code class="text-acid">C = 1</code> to earn <strong>+500 Bonus XP</strong>!
+            </p>
+
+            <div class="mt-4 grid grid-cols-3 gap-2">
+              <button onclick="toggleGateInput('A')" id="btn-gate-A" class="py-2.5 rounded-xl border border-white/20 bg-panel font-mono text-xs font-bold hover:border-acid">
+                INPUT A: <span class="text-muted">0</span>
+              </button>
+              <button onclick="toggleGateInput('B')" id="btn-gate-B" class="py-2.5 rounded-xl border border-white/20 bg-panel font-mono text-xs font-bold hover:border-acid">
+                INPUT B: <span class="text-muted">0</span>
+              </button>
+              <button onclick="toggleGateInput('C')" id="btn-gate-C" class="py-2.5 rounded-xl border border-white/20 bg-panel font-mono text-xs font-bold hover:border-acid">
+                INPUT C: <span class="text-muted">0</span>
+              </button>
+            </div>
+
+            <div class="mt-3 flex items-center justify-between bg-panel px-3.5 py-2 rounded-xl border border-white/10 font-mono text-xs">
+              <span>OUTPUT Q:</span>
+              <span id="gate-output-val" class="font-bold text-chalk">1 (Set C=1 &amp; solve!)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       VIEW 3: PROJECTS ARCHIVE (Project 1, Project 2 Hour of Code, Project 3 Robotics + Bonus)
+       ======================================================================== -->
+  <section id="view-projects" class="hidden min-h-screen pt-24 pb-24 px-4 sm:px-6 architectural-grid relative z-20">
+    <div class="max-w-6xl mx-auto">
+      <!-- Return to 3-Doors Field Breadcrumb -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
+        <button
+          onclick="switchView('portal')"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-panel border border-white/15 hover:border-acid font-mono text-xs uppercase text-chalk hover:text-acid transition-colors"
+        >
+          <span>←</span>
+          <span>Back to 3-Door Meadow</span>
+        </button>
+        <span class="font-mono text-xs text-muted uppercase">ENTERED VIA DOOR 03 // TERRACED RICE FIELDS</span>
+      </div>
+
+      <div class="mb-10">
+        <span class="font-mono text-xs text-acid uppercase tracking-widest">// SITE 1101 ENGINEERING LOGBOOK</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl uppercase mt-2">
+          Selected <span class="text-acid">Projects</span>
+        </h2>
+        <p class="mt-2 text-chalk/75 max-w-2xl text-sm sm:text-base">
+          Documented milestones across hardware logic, community coding outreach, autonomous robotics, and creative audio programming.
+        </p>
+      </div>
+
+      <!-- Projects Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="projects-grid-container"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       PROJECT / CARD INSPECTION MODAL
+       ======================================================================== -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="bg-panel border border-acid/60 rounded-2xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative">
+      <button
+        onclick="closeDetailModal()"
+        aria-label="Close modal"
+        class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-white/5 hover:bg-acid hover:text-void font-mono font-bold flex items-center justify-center transition-colors"
+      >
+        ✕
+      </button>
+      <span id="modal-category" class="font-mono text-xs text-acid uppercase tracking-widest">PROJECT // 01</span>
+      <h3 id="modal-title" class="font-display font-extrabold text-2xl sm:text-3xl mt-1 uppercase">Title</h3>
+      <div id="modal-visual" class="my-4 rounded-xl overflow-hidden border border-white/15 bg-void"></div>
+      <p id="modal-description" class="text-sm sm:text-base text-chalk/85 leading-relaxed"></p>
+      <div id="modal-tags" class="mt-4 flex flex-wrap gap-2"></div>
+      <div class="mt-6 flex justify-end gap-3">
+        <button onclick="closeDetailModal(); switchView('projects');" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 font-mono text-xs uppercase">
+          Open Full Archive
+        </button>
+        <button onclick="closeDetailModal()" class="px-5 py-2 rounded-xl bg-acid text-void font-mono font-bold text-xs uppercase">
+          Return to Space
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       FIXED FOOTER
+       ======================================================================== -->
+  <footer class="fixed bottom-0 left-0 right-0 z-40 border-t border-white/10 bg-void/90 backdrop-blur-md h-10 px-4 sm:px-6 flex items-center justify-between font-mono text-[11px] text-muted">
+    <div class="flex items-center gap-3">
+      <span>© 2026 MAMMADHASANLI UGUR</span>
+      <span class="hidden sm:inline text-white/20">|</span>
+      <span class="hidden sm:inline">ADA UNIVERSITY • SITE 1101</span>
+    </div>
+    <div class="flex items-center gap-4">
+      <button onclick="switchView('portal')" class="hover:text-acid transition-colors">HOME</button>
+      <button onclick="switchView('about')" class="hover:text-acid transition-colors">ABOUT</button>
+      <button onclick="switchView('projects')" class="hover:text-acid transition-colors">PROJECTS</button>
+      <a
+        href="https://github.com/ugurmmmdhsnov"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="GitHub Repository"
+        class="text-chalk hover:text-acid transition-colors flex items-center gap-1"
+      >
+        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+        </svg>
+        <span>GITHUB</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODULE 3: JAVASCRIPT ENGINE (3-DOOR SELECTOR, DYNAMIC SKY & Z-SPACE TUNNEL)
+       ======================================================================== -->
+  <!-- Modular JavaScript Engine -->
+  <script src="js/data.js"></script>
+  <script src="js/gamification.js"></script>
+  <script src="js/engine.js"></script>
+</body>
+</html>
